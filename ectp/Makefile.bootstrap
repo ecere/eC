@@ -7,7 +7,7 @@ endif
 # CORE VARIABLES
 
 MODULE := ectp
-VERSION := 0.0.5
+VERSION := 0.0.8
 CONFIG := bootstrap
 ifndef COMPILER
 COMPILER := default

@@ -8,7 +8,7 @@ BINDMODLOC := obj
 BINDING_MODULE := ecrt
 BINDING_NAME := ecrt
 MODULE := $(BINDING_NAME)_cpp
-VERSION := 0.0.5
+VERSION := 0.0.8
 CONFIG := release
 # CONTAINS_CXX := defined
 ifndef COMPILER

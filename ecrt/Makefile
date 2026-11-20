@@ -7,7 +7,7 @@ endif
 # CORE VARIABLES
 
 MODULE := ecrt
-VERSION := 0.0.5
+VERSION := 0.0.8
 CONFIG := release
 ifndef COMPILER
 COMPILER := default

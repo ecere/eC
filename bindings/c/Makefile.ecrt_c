@@ -9,7 +9,7 @@ endif
 BINDING_MODULE := ecrt
 BINDING_NAME := ecrt
 MODULE := $(BINDING_NAME)_c
-VERSION := 0.0.5
+VERSION := 0.0.8
 CONFIG := release
 ifndef COMPILER
 COMPILER := default

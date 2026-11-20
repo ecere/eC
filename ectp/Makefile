@@ -7,7 +7,7 @@ endif
 # CORE VARIABLES
 
 MODULE := ectp
-VERSION := .0.0.5
+LIBVER := 0.0.8
 CONFIG := release
 ifndef COMPILER
 COMPILER := default
@@ -51,7 +51,7 @@ TARGET = obj/$(CONFIG).$(PLATFORM)$(COMPILER_SUFFIX)$(DEBUG_SUFFIX)/$(LP)ectp$(S
 SONAME =
 ifndef SKIP_SONAME
 ifdef LINUX_TARGET
-TARGET = obj/$(CONFIG).$(PLATFORM)$(COMPILER_SUFFIX)$(DEBUG_SUFFIX)/$(LP)ectp$(SO)$(VERSION)
+TARGET = obj/$(CONFIG).$(PLATFORM)$(COMPILER_SUFFIX)$(DEBUG_SUFFIX)/$(LP)ectp$(SO)$(LIBVER)
 SONAME = -Wl,-soname,libectp.so.0
 endif
 endif
@@ -166,12 +166,12 @@ endif
 	$(call cp,$(TARGET),../$(SODESTDIR))
 ifndef SKIP_SONAME
 ifdef LINUX_TARGET
-	ln -sf $(LP)$(MODULE)$(SO)$(VERSION) $(OBJ)$(LP)$(MODULE)$(SO).0.0
-	ln -sf $(LP)$(MODULE)$(SO)$(VERSION) $(OBJ)$(LP)$(MODULE)$(SO).0
-	ln -sf $(LP)$(MODULE)$(SO)$(VERSION) $(OBJ)$(LP)$(MODULE)$(SO)
-	ln -sf $(LP)$(MODULE)$(SO)$(VERSION) ../$(SODESTDIR)$(LP)$(MODULE)$(SO).0.0
-	ln -sf $(LP)$(MODULE)$(SO)$(VERSION) ../$(SODESTDIR)$(LP)$(MODULE)$(SO).0
-	ln -sf $(LP)$(MODULE)$(SO)$(VERSION) ../$(SODESTDIR)$(LP)$(MODULE)$(SO)
+	ln -sf $(LP)$(MODULE)$(SO)$(LIBVER) $(OBJ)$(LP)$(MODULE)$(SO).0.0
+	ln -sf $(LP)$(MODULE)$(SO)$(LIBVER) $(OBJ)$(LP)$(MODULE)$(SO).0
+	ln -sf $(LP)$(MODULE)$(SO)$(LIBVER) $(OBJ)$(LP)$(MODULE)$(SO)
+	ln -sf $(LP)$(MODULE)$(SO)$(LIBVER) ../$(SODESTDIR)$(LP)$(MODULE)$(SO).0.0
+	ln -sf $(LP)$(MODULE)$(SO)$(LIBVER) ../$(SODESTDIR)$(LP)$(MODULE)$(SO).0
+	ln -sf $(LP)$(MODULE)$(SO)$(LIBVER) ../$(SODESTDIR)$(LP)$(MODULE)$(SO)
 endif
 endif
 ifdef WINDOWS_TARGET
