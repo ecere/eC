@@ -936,6 +936,41 @@ public int UnescapeCStringLoose(char * d, const char * s, int len)
    return _UnescapeCString(d, s, len, true);
 }
 
+// Parses 4 hex digits (and optional UTF-16 low surrogate \uDC00-\uDFFF) starting AFTER "\u".
+// Advances *srcIdx by the extra characters consumed (4, or 10 for a surrogate pair).
+// Returns number of UTF-8 bytes written to dest (0 if invalid hex).
+int UnescapeUnicodeHex(const char * s, int len, int * srcIdx, char * dest, int maxDest)
+{
+   int j = *srcIdx;
+   char hex[5] = { 0 };
+   char * end = null;
+   unichar code = 0;
+
+   if(j + 4 <= len)
+   {
+      memcpy(hex, s + j, 4);
+      code = (unichar)strtoul(hex, &end, 16);
+   }
+   if(end != hex + 4)
+      return 0;
+
+   j += 4;
+   if(code >= 0xD800 && code <= 0xDBFF && j + 6 <= len && s[j] == '\\' && s[j + 1] == 'u')
+   {
+      char lowHex[5] = { 0 };
+      unichar low;
+      memcpy(lowHex, s + j + 2, 4);
+      low = (unichar)strtoul(lowHex, &end, 16);
+      if(end == lowHex + 4 && low >= 0xDC00 && low <= 0xDFFF)
+      {
+         code = 0x10000 + (((code - 0xD800) << 10) | (low - 0xDC00));
+         j += 6;
+      }
+   }
+   *srcIdx = j;
+   return UTF32toUTF8Len(&code, 1, dest, maxDest);
+}
+
 // TOFIX: THIS DOESN'T HANDLE NUMERIC ESCAPE CODES (OCTAL/HEXADECIMAL...)?
 static inline int _UnescapeCString(char * d, const char * s, int len, bool keepBS)
 {
@@ -964,6 +999,24 @@ static inline int _UnescapeCString(char * d, const char * s, int len, bool keepB
                case '\\': d[k] = '\\'; break;
                case '\"': d[k] = '\"'; break;
                case '\'': d[k] = '\''; break;
+               case 'u':
+               {
+                  char utf8[5];
+                  int next = j + 1;
+                  int ulen = UnescapeUnicodeHex(s, len, &next, utf8, sizeof(utf8));
+                  if(ulen > 0)
+                  {
+                     memcpy(d + k, utf8, ulen);
+                     j = next - 1;
+                     k += ulen - 1;
+                  }
+                  else
+                  {
+                     d[k] = '\\';
+                     d[k + (int)keepBS] = ch;
+                  }
+                  break;
+               }
                default: d[k] = '\\'; d[k+(int)keepBS] = ch;
             }
             break;

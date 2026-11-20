@@ -6,6 +6,7 @@ import "Array"
 import "AVLTree"
 import "List"
 import "fieldValue"
+import "unicode"
 
 default:
 __attribute__((unused)) static void UnusedFunction()
@@ -1255,12 +1256,30 @@ private:
                   else if(ch == 't') ch = '\t';
                   else if(ch == 'u')
                   {
-                     // SKIP FOR NOW...
-                     char unicode[4];
-                     ReadChar(&unicode[0]);
-                     ReadChar(&unicode[1]);
-                     ReadChar(&unicode[2]);
-                     ReadChar(&unicode[3]);
+                     char seq[11] = { 0 };
+                     if(ReadChar(&seq[0]) && ReadChar(&seq[1]) && ReadChar(&seq[2]) && ReadChar(&seq[3]))
+                     {
+                        JSONParserState backState;
+                        unichar hi = (unichar)strtoul(seq, null, 16);
+                        int seqLen = 4, idx = 0, ulen, i;
+                        char utf8[5];
+
+                        if(hi >= 0xD800 && hi <= 0xDBFF)
+                        {
+                           BackUpState(backState);
+                           if(ReadChar(&seq[4]) && seq[4] == '\\' && ReadChar(&seq[5]) && seq[5] == 'u' &&
+                              ReadChar(&seq[6]) && ReadChar(&seq[7]) && ReadChar(&seq[8]) && ReadChar(&seq[9]))
+                              seqLen = 10;
+                           else
+                              ResetState(backState);
+                        }
+                        ulen = UnescapeUnicodeHex(seq, seqLen, &idx, utf8, sizeof(utf8));
+                        if(idx == 4 && seqLen == 10)
+                           ResetState(backState);
+                        for(i = 0; i < ulen - 1; i++)
+                           buffer.Add(utf8[i]);
+                        ch = ulen > 0 ? utf8[ulen - 1] : 0;
+                     }
                   }
                   escaped = false;
                }
