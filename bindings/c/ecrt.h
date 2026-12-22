@@ -268,7 +268,17 @@ extern "C" {
 #define subclass(x)                    C(Class) *
 
 // ECPRFX for eC global functions
+
+// TODO: Phase out this macro
 #define F(x)                           CONCATI(ECPRFX, x)
+
+#if defined(EC_STATIC)
+#define FPTR(x)                        CONCATI(fnptr_, CONCATI(ECPRFX, x))
+#define FDCL(x)                        CONCATI(ECPRFX, x)
+#else
+#define FPTR(x)                        CONCATI(ECPRFX, x)
+#define FDCL(x)                        * CONCATI(ECPRFX, x)
+#endif
 
 // prefixes/suffices for reflection objects/values
 #define PROPERTY(c, p)   CONCATU(property, c, p)
