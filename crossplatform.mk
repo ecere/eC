@@ -374,14 +374,14 @@ ifdef WIN_SHELL_COMMANDS
    cd = @cd
    nullerror = 2>NUL
    echo = $(if $(1),echo $(1))
-   touch = $(if $(1),@cmd /c "for %%I in ($(call sys_path,$(1))) do @(cd %%~pI && type nul >> %%~nxI && copy /by %%~nxI+,, > nul 2>&1 && cd %%cd%%)")
-   cp = $(if $(1),@cmd /c "for %%I in ($(call sys_path,$(1))) do copy /by %%I $(call sys_path,$(2))"$(if $(SILENT_IS_ON), > nul,))
+   touch = $(if $(1),@$(foreach f,$(call sys_path,$(1)),cd $(dir $(f)) && type nul >> $(notdir $(f)) && copy /by $(notdir $(f))+,, > nul 2>&1 && cd $(CURDIR) && )rem)
+   cp = $(if $(1),@$(foreach f,$(call sys_path,$(1)),copy /by $(f) $(call sys_path,$(2))$(if $(SILENT_IS_ON), > nul,) && )rem)
    cpr = $(if $(1),xcopy /y /i /e$(if $(SILENT_IS_ON), /q,) $(call sys_path,$(call sys_path_list,$(1))) $(call sys_path,$(2))$(if $(SILENT_IS_ON), > nul,))
    rm = $(if $(call pl_wildcard_some,$(1)),-del /f$(if $(SILENT_IS_ON), /q,) $(call sys_path,$(call sys_path_list,$(call pl_wildcard,$(1))))$(if $(SILENT_IS_ON), > nul,),)
    rmr = $(if $(call pl_wildcard_some,$(1)),-rmdir /s /q $(call sys_path,$(call pl_wildcard,$(1)))$(if $(SILENT_IS_ON), > nul,),)
    mkdir = $(if $(call pl_unwildcard_some,$(1)),-mkdir $(call pl_decode,$(call pl_unwildcard,$(1)))$(if $(SILENT_IS_ON), > nul,),)
    rmdir = $(if $(call pl_wildcard_some,$(1)),-rmdir /q $(call pl_decode,$(call pl_wildcard,$(1)))$(if $(SILENT_IS_ON), > nul,),)
-   hs_unsafe_crossloop = ${if $(1),${if $(2),@cmd /c "for %%I in (${call hs_quote_each,$(1)}) do ${call $(2),%%I}",},}
+   hs_unsafe_crossloop = ${if $(1),${if $(2),@${foreach f,${call hs_quote_each,$(1)},${call $(2),$(f)} && }rem,},}
 else
    cd = cd
    nullerror = 2>/dev/null
