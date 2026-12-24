@@ -303,7 +303,9 @@ cleantarget:
 #	+cd epj2make && $(_MAKE) cleantarget
 
 clean_python_bindings:
+ifndef WINDOWS_HOST
 	+cd bindings/py && rm -rf *.c *.o *.so *.dyld *.dll __pycache__ projects
+endif
 
 clean: clean_python_bindings
 	+cd bootstrap && $(_MAKE) clean
