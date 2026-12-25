@@ -103,7 +103,12 @@ default:
 #if defined(DISABLE_MEMMGR)
 
 #ifndef EC_BOOTSTRAP
+
+#if defined(__APPLE__)
+# include <sys/malloc.h>
+#else
 # include <malloc.h>
+#endif
 #endif
 
 #if defined(__WIN32__)
