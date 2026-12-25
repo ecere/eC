@@ -147,6 +147,12 @@ ifeq ($(call check_flag,-fzero-init-padding-bits=unions),yes)
   CFLAGS += -fzero-init-padding-bits=unions
 endif
 
+ifdef WINDOWS_TARGET
+   ifneq ($(findstring clang,$(CC)),)
+      CFLAGS += -D__WIN32__
+   endif
+endif
+
 CFLAGS += -fno-strict-aliasing
 CXXFLAGS += -fno-strict-aliasing
 
