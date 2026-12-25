@@ -223,7 +223,9 @@ ECFLAGS += \
 	 -defaultns eC
 
 ifdef USE_ATOMICS
+ifndef OSX_TARGET
 ECFLAGS += -DUSE_ATOMICS
+endif
 endif
 
 ifdef DISABLE_MEMMGR
