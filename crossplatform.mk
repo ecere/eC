@@ -191,9 +191,13 @@ ifndef ARCH
  ifeq ($(HOST_PLATFORM),win32)
   ifeq ($(TARGET_PLATFORM),win32)
    ifndef ProgramFiles(x86)
-    ARCH := x32
-    TARGET_ARCH := i386
-    ARCH_FLAGS := -m32
+    ifndef ProgramW6432
+     ifeq ($(findstring 64,$(PROCESSOR_ARCHITECTURE)),)
+      ARCH := x32
+      TARGET_ARCH := i386
+      ARCH_FLAGS := -m32
+     endif
+    endif
    endif
   endif
  endif
