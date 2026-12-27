@@ -1732,19 +1732,22 @@ static int UIntPtr32_OnCompare(Class _class, uint32 data1, uint32 data2)
 
 static const char * Int64_OnGetString(Class _class, int64 * data, char * string, void * fieldData, ObjectNotationType * onType)
 {
-   sprintf(string, FORMAT64D, *data);
+   const char * fmt = FORMAT64D;
+   sprintf(string, fmt, *data);
    return string;
 }
 
 static const char * UInt64_OnGetString(Class _class, uint64 * data, char * string, void * fieldData, ObjectNotationType * onType)
 {
-   sprintf(string, FORMAT64U, *data);
+   const char * fmt = FORMAT64U;
+   sprintf(string, fmt, *data);
    return string;
 }
 
 static const char * UInt64Hex_OnGetString(Class _class, uint64 * data, char * string, void * fieldData, ObjectNotationType * onType)
 {
-   sprintf(string, FORMAT64HEX, *data);
+   const char * fmt = FORMAT64HEX;
+   sprintf(string, fmt, *data);
    return string;
 }
 

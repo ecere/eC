@@ -366,9 +366,9 @@ public struct FieldValue
          // case binary: sprintf(stringOutput, "%b", i); break;  // TODO: proper binary support
          case octal:   sprintf(stringOutput, "%o", (uint)i); break;
          case color:
-         case hex:     sprintf(stringOutput, FORMAT64HEX, i); break;
+         case hex:     { const char * fmt = FORMAT64HEX; sprintf(stringOutput, fmt, i); break; }
          case boolean: sprintf(stringOutput, "%s", (i)?"true":"false"); break;
-         default:      sprintf(stringOutput, type.isUnsigned ? FORMAT64U : FORMAT64D, i); break;
+         default:      { const char * fmt = type.isUnsigned ? FORMAT64U : FORMAT64D; sprintf(stringOutput, fmt, i); break; }
       }
       return stringOutput;
    }

@@ -63,7 +63,7 @@ int stat_glibcwrapper(const char *fn, struct stat * buf);
 #undef Type
 #include <io.h>
 
-errno_t _chsize_s(int fd, __int64 size);
+errno_t __declspec(dllimport) _chsize_s(int fd, __int64 size);
 
 BOOL __declspec(dllimport) WINAPI GetVolumePathName(LPCTSTR lpszFileName,LPTSTR lpszVolumePathName,DWORD cchBufferLength);
 
@@ -1320,7 +1320,7 @@ static FileDesc FileFind(const char * path, const char * extensions)
                      {
                         file.path[2] = '\0';
                         UTF16toUTF8Buffer(_wvolume, volume, MAX_FILENAME);
-                        sprintf(file.name, "%s [%s]", file.path, volume);
+                        snprintf(file.name, sizeof(file.name), "%s [%s]", file.path, volume);
                      }
                      else
                      {
@@ -1657,7 +1657,7 @@ private class FileDesc : struct
                      {
                         UTF16toUTF8Buffer(_wvolume, volume, MAX_FILENAME);
                         path[2] = '\0';
-                        sprintf(name, "%s [%s]", path, volume);
+                        snprintf(name, sizeof(name), "%s [%s]", path, volume);
                      }
                      else
                      {
