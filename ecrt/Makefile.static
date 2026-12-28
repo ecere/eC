@@ -192,9 +192,9 @@ endif
 LIBS += $(SHAREDLIB) $(EXECUTABLE) $(LINKOPT)
 
 PRJ_CFLAGS += \
-	 $(if $(WINDOWS_TARGET), \
-			 -I../deps/zlib-1.2.8,) \
-	 $(if $(DEBUG), -g, -O2 -ffast-math) $(FPIC) -Wall -DREPOSITORY_VERSION="\"$(REPOSITORY_VER)\"" \
+	 $(if $(or $(WINDOWS_TARGET),$(filter wasm,$(COMPILER))), \
+			 -I../deps/zlib/src,) \
+	 $(if $(DEBUG), -g, -O2 -ffast-math -fno-finite-math-only) $(FPIC) -Wall -DREPOSITORY_VERSION="\"$(REPOSITORY_VER)\"" \
 			 -DBUILDING_ECRT \
 			 -DEC_STATIC
 
