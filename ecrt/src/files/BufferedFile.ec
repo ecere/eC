@@ -1,6 +1,7 @@
 namespace files;
 
-import "System"
+import "instance"
+import "File"
 
 public class BufferedFile : File
 {

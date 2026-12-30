@@ -1,6 +1,6 @@
 namespace types;
 
-import "System"
+import "instance"
 
 public void MoveBytes(void * dest, const void * source, uintsize count)
 {

@@ -3,79 +3,56 @@
  *
  * Ecere Corporation has unlimited/unrestricted rights.
  * *****************************************************************************/
-#include <stdio.h>
-#include <stdlib.h>
-#include <stddef.h>
 #include <stdint.h>
-#include <string.h>
-#include <math.h>
-#include <limits.h>
-#include <float.h>
-#include <time.h>
-#include <stdarg.h>
-#include <time.h>
-#include <errno.h>
-#include <assert.h>
-
 #include <stddef.h>
-#include <stdio.h>
-#include <string.h>
-#include <time.h>
-#include <stdlib.h>
 
 #include "cc.h"
-#include "ccstr.h"
 
-#if CC_UNIX
- #include <sys/types.h>
- #include <sys/stat.h>
- #include <sys/time.h>
- #include <unistd.h>
- #include <fcntl.h>
- #include <sys/utsname.h> /* For uname() */
- #include <dirent.h> /* For readdir() */
- #include <sys/statvfs.h> /* For statvfs( ) */
-#elif CC_WINDOWS
- #define WIN32_LEAN_AND_MEAN
- #include <windows.h>
- #include <direct.h>
- #include <sys/types.h>
- #include <sys/stat.h>
-#else
- #error Unknown/Unsupported platform!
-#endif
+// TODO: Improve how this is resolved... output in .main.c?
+#if defined(__clang__) && defined(_MSC_VER)
 
-
-#if defined(__linux__) && !defined(__ANDROID__) && !defined(__EMSCRIPTEN__) && defined(__x86_64__) && defined(__GLIBC__)
-
-asm(".symver __xstat,__xstat@GLIBC_2.2.5");
-
-int stat_glibcwrapper(const char *fn, struct stat * buf);
-#define stat(a, b) stat_glibcwrapper(a, b)
-
-#endif
-
-////
-
-
-
-const size_t ccTypeSize[CC_TYPE_COUNT] =
+int strcasecmp(const char * a, const char * b)
 {
- [CC_TYPE_UINT8] = sizeof(uint8_t),
- [CC_TYPE_INT8] = sizeof(int8_t),
- [CC_TYPE_UINT16] = sizeof(uint16_t),
- [CC_TYPE_INT16] = sizeof(int16_t),
- [CC_TYPE_UINT32] = sizeof(uint32_t),
- [CC_TYPE_INT32] = sizeof(int32_t),
- [CC_TYPE_UINT64] = sizeof(uint64_t),
- [CC_TYPE_INT64] = sizeof(int64_t),
- [CC_TYPE_FLOAT] = sizeof(float),
- [CC_TYPE_DOUBLE] = sizeof(double)
-};
+   return strcmpi(a, b);
+}
 
+int strncasecmp(const char * a, const char * b, size_t n)
+{
+   return strnicmp(a, b, n);
+}
 
-////
+#endif
 
+uint32_t ccLog2Int32( uint32_t v )
+{
+  uint32_t r = 0;
+  if( v & 0xFFFF0000 )
+  {
+    v >>= 16;
+    r |= 16;
+  }
+  if( v & 0xFF00 )
+  {
+    v >>= 8;
+    r |= 8;
+  }
+  if( v & 0xF0 )
+  {
+    v >>= 4;
+    r |= 4;
+  }
+  if( v & 0xC )
+  {
+    v >>= 2;
+    r |= 2;
+  }
+  if( v & 0x2 )
+  {
+    v >>= 1;
+    r |= 1;
+  }
+  return r;
+}
 
 #define CC_HASH_READ8(d,o) ((uint32_t)(((uint8_t *)d)[o]))
 #define CC_HASH_AREAD16(d,o) ((uint32_t)(*((uint16_t *)ADDRESS(d,o))))
@@ -137,6 +114,80 @@ uint32_t ccHash32Data( const void *data, int size )
   hash += hash >> 6;
   return hash;
 }
+
+#if 0 // Most of the content of this file was unused in eC runtime library
+
+#include <stdio.h>
+#include <stdlib.h>
+#include <stddef.h>
+#include <string.h>
+#include <math.h>
+#include <limits.h>
+#include <float.h>
+#include <time.h>
+#include <stdarg.h>
+#include <time.h>
+#include <errno.h>
+#include <assert.h>
+
+#include <stddef.h>
+#include <stdio.h>
+#include <string.h>
+#include <time.h>
+#include <stdlib.h>
+
+#include "ccstr.h"
+
+#if CC_UNIX
+ #include <sys/types.h>
+ #include <sys/stat.h>
+ #include <sys/time.h>
+ #include <unistd.h>
+ #include <fcntl.h>
+ #include <sys/utsname.h> /* For uname() */
+ #include <dirent.h> /* For readdir() */
+ #include <sys/statvfs.h> /* For statvfs( ) */
+#elif CC_WINDOWS
+ #define WIN32_LEAN_AND_MEAN
+ #include <windows.h>
+ #include <direct.h>
+ #include <sys/types.h>
+ #include <sys/stat.h>
+#else
+ #error Unknown/Unsupported platform!
+#endif
+
+
+#if defined(__linux__) && !defined(__ANDROID__) && !defined(__EMSCRIPTEN__) && defined(__x86_64__) && defined(__GLIBC__)
+
+asm(".symver __xstat,__xstat@GLIBC_2.2.5");
+
+int stat_glibcwrapper(const char *fn, struct stat * buf);
+#define stat(a, b) stat_glibcwrapper(a, b)
+
+#endif
+
+////
+
+
+
+const size_t ccTypeSize[CC_TYPE_COUNT] =
+{
+ [CC_TYPE_UINT8] = sizeof(uint8_t),
+ [CC_TYPE_INT8] = sizeof(int8_t),
+ [CC_TYPE_UINT16] = sizeof(uint16_t),
+ [CC_TYPE_INT16] = sizeof(int16_t),
+ [CC_TYPE_UINT32] = sizeof(uint32_t),
+ [CC_TYPE_INT32] = sizeof(int32_t),
+ [CC_TYPE_UINT64] = sizeof(uint64_t),
+ [CC_TYPE_INT64] = sizeof(int64_t),
+ [CC_TYPE_FLOAT] = sizeof(float),
+ [CC_TYPE_DOUBLE] = sizeof(double)
+};
+
+
+////
+
 
 uint32_t ccHash32Int32( uint32_t i )
 {
@@ -291,37 +342,6 @@ uint8_t ccLog2Int8( uint8_t v )
 uint16_t ccLog2Int16( uint16_t v )
 {
   uint16_t r = 0;
-  if( v & 0xFF00 )
-  {
-    v >>= 8;
-    r |= 8;
-  }
-  if( v & 0xF0 )
-  {
-    v >>= 4;
-    r |= 4;
-  }
-  if( v & 0xC )
-  {
-    v >>= 2;
-    r |= 2;
-  }
-  if( v & 0x2 )
-  {
-    v >>= 1;
-    r |= 1;
-  }
-  return r;
-}
-
-uint32_t ccLog2Int32( uint32_t v )
-{
-  uint32_t r = 0;
-  if( v & 0xFFFF0000 )
-  {
-    v >>= 16;
-    r |= 16;
-  }
   if( v & 0xFF00 )
   {
     v >>= 8;
@@ -2060,18 +2080,4 @@ char *ccGetSystemName()
 #endif
   return string;
 }
-
-// TODO: Improve how this is resolved... output in .main.c?
-#if defined(__clang__) && defined(_MSC_VER)
-
-int strcasecmp(const char * a, const char * b)
-{
-   return strcmpi(a, b);
-}
-
-int strncasecmp(const char * a, const char * b, size_t n)
-{
-   return strnicmp(a, b, n);
-}
-
 #endif

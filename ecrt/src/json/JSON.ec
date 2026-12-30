@@ -1,7 +1,6 @@
 namespace json;
 
 import "instance"
-import "System"
 import "Array"
 import "AVLTree"
 import "List"

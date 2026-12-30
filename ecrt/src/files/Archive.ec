@@ -1,6 +1,7 @@
 namespace files;
 
-import "System"
+import "instance"
+import "File"
 
 #if !defined(EC_NOARCHIVE) && !defined(EC_VANILLA)
 public enum ArchiveAddMode { replace, refresh, update, readOnlyDir };

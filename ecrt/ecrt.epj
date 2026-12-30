@@ -171,6 +171,29 @@
 
             ]
          }
+      },
+      {
+         "Name" : "Slim",
+         "Options" : {
+            "Optimization" : "Size",
+            "PreprocessorDefinitions" : [
+               "EC_STATIC",
+               "EC_NOFILE"
+            ],
+            "TargetType" : "StaticLibrary",
+            "TargetFileName" : "ecrtSlim",
+            "Libraries" : [
+
+            ],
+            "CompilerOptions" : [
+               "-mmmx",
+               "-msse",
+               "-msse2",
+               "-msse3",
+               "-msse4"
+            ],
+            "FastMath" : true
+         }
       }
    ],
    "Files" : [
@@ -242,7 +265,17 @@
                         "cc.h",
                         "ccstr.c",
                         "cpuconfig.h",
-                        "mm.c",
+                        {
+                           "FileName" : "mm.c",
+                           "Configurations" : [
+                              {
+                                 "Name" : "Slim",
+                                 "Options" : {
+                                    "ExcludeFromBuild" : true
+                                 }
+                              }
+                           ]
+                        },
                         "mm.h",
                         "mmatomic.h",
                         "mmhash.c",
@@ -348,6 +381,12 @@
                            "Options" : {
                               "ExcludeFromBuild" : true
                            }
+                        },
+                        {
+                           "Name" : "Slim",
+                           "Options" : {
+                              "ExcludeFromBuild" : true
+                           }
                         }
                      ]
                   }
@@ -427,6 +466,14 @@
                         }
                      ]
                   }
+               ],
+               "Configurations" : [
+                  {
+                     "Name" : "Slim",
+                     "Options" : {
+                        "ExcludeFromBuild" : true
+                     }
+                  }
                ]
             },
             {
@@ -437,6 +484,12 @@
                      "Configurations" : [
                         {
                            "Name" : "Bootstrap",
+                           "Options" : {
+                              "ExcludeFromBuild" : true
+                           }
+                        },
+                        {
+                           "Name" : "Slim",
                            "Options" : {
                               "ExcludeFromBuild" : true
                            }
@@ -458,6 +511,12 @@
                      "Options" : {
                         "ExcludeFromBuild" : true
                      }
+                  },
+                  {
+                     "Name" : "Slim",
+                     "Options" : {
+                        "ExcludeFromBuild" : true
+                     }
                   }
                ]
             },
@@ -471,6 +530,12 @@
                "Configurations" : [
                   {
                      "Name" : "Bootstrap",
+                     "Options" : {
+                        "ExcludeFromBuild" : true
+                     }
+                  },
+                  {
+                     "Name" : "Slim",
                      "Options" : {
                         "ExcludeFromBuild" : true
                      }

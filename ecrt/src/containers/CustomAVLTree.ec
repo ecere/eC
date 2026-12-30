@@ -304,6 +304,8 @@ private:
             a64 = *(int64 *)a;
          else if(isDouble)
             aDouble = *(double *)a;
+         else
+            aDouble = 0; // Silences GCC warning (false positive?)
          /*
          while(this)
          {

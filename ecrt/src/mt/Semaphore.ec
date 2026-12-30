@@ -25,7 +25,7 @@ namespace mt;
 #endif
 #undef uint
 
-import "System"
+import "instance"
 
 public class Semaphore : struct
 {

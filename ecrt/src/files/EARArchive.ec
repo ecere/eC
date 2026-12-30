@@ -9,12 +9,13 @@ namespace files;
 #include "zlib.h"
 #undef uint
 
+import "instance"
 import "File"
-import "System"
 import "BufferedFile"
 
 import "Time"
 import "Archive"
+import "memory"
 
 class Dir;
 class FileDesc;

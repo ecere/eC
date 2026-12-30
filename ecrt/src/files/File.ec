@@ -99,7 +99,10 @@ class Instantiation : struct;
 class Type : struct;
 
 import "instance"
-import "System"
+import "i18n"
+import "Time"
+import "EARArchive"
+import "TempFile"
 
 /* // TODO: HTTPFile extension
 #if !defined(EC_VANILLA) && !defined(EC_NONET) && !defined(EC_BOOTSTRAP)

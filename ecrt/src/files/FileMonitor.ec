@@ -1,5 +1,8 @@
 namespace files;
 
+import "instance"
+import "File"
+import "Time"
 import "System"
 
 #if !defined(__EMSCRIPTEN__)

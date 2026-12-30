@@ -2694,7 +2694,7 @@ public char * PrintLnString(const typed_object object, ...)
 #endif
 
 #if defined(__UWP__)
-import "System"
+import "instance"
 #endif
 
 public void PrintLn(const typed_object object, ...)

@@ -54,6 +54,7 @@ namespace time;
 #undef Date
 
 import "instance"
+import "Date"
 
 define EPOCH_YEAR      = 1970;
 define EPOCH_WEEKDAY   = thursday;
@@ -217,7 +218,7 @@ static bool _TzSpecificLocalTimeToSystemTime(LPTIME_ZONE_INFORMATION lpTimeZoneI
 }
 #endif
 
-import "System"
+import "instance"
 
 public class Time : double
 {

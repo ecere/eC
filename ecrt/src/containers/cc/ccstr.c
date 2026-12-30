@@ -4,11 +4,16 @@
  * Ecere Corporation has unlimited/unrestricted rights.
  * *****************************************************************************
  */
+#include <stdint.h>
+#include <stddef.h>
+#include <string.h>
+
+#include "ccstr.h"
+
+#if 0 // Most of the content of this file was unused in eC runtime library
 
 #include <stdio.h>
 #include <stdlib.h>
-#include <stddef.h>
-#include <stdint.h>
 #include <string.h>
 #include <math.h>
 #include <limits.h>
@@ -25,7 +30,6 @@ asm(".symver log,log@GLIBC_2.2.5");
 #endif
 
 #include "cc.h"
-#include "ccstr.h"
 
 
 ////
@@ -833,19 +837,100 @@ int ccUnicodeToUtf8( char *s, uint32_t unicode )
 }
 
 
-static const char ccStrPrintDecimalTable[201] =
+
+int ccStrPrintInt32( char *str, int32_t n )
 {
-  "00010203040506070809"
-  "10111213141516171819"
-  "20212223242526272829"
-  "30313233343536373839"
-  "40414243444546474849"
-  "50515253545556575859"
-  "60616263646566676869"
-  "70717273747576777879"
-  "80818283848586878889"
-  "90919293949596979899"
-};
+  int sign, size, retsize, pos;
+  uint32_t val32;
+  const char *src;
+
+  if( n == 0 )
+  {
+    str[0] = '0';
+    str[1] = 0;
+    return 1;
+  }
+
+  sign = -( n < 0 );
+  val32 = ( n ^ sign ) - sign;
+  size = ccStrPrintLength32( val32 );
+
+  if( sign )
+  {
+    size++;
+    str[0] = '-';
+  }
+  retsize = size;
+  str[size] = 0;
+  str += size - 1;
+
+  while( val32 >= 100 )
+  {
+    pos = val32 % 100;
+    val32 /= 100;
+    src = &ccStrPrintDecimalTable[ pos << 1 ];
+    str[-1] = src[0];
+    str[0] = src[1];
+    str -= 2;
+  }
+  while( val32 > 0 )
+  {
+    *str-- = '0' + ( val32 % 10 );
+    val32 /= 10;
+  }
+
+  return retsize;
+}
+
+int ccStrPrintInt64( char *str, int64_t n )
+{
+  int sign, size, retsize, pos;
+  uint64_t val64;
+  const char *src;
+
+  if( n == 0 )
+  {
+    str[0] = '0';
+    str[1] = 0;
+    return 1;
+  }
+
+  sign = -( n < 0 );
+  val64 = ( n ^ sign ) - sign;
+  size = ccStrPrintLength64( val64 );
+
+  if( sign )
+  {
+    size++;
+    str[0] = '-';
+  }
+  retsize = size;
+  str[size] = 0;
+  str += size - 1;
+
+  while( val64 >= 100 )
+  {
+    pos = val64 % 100;
+    val64 /= 100;
+    src = &ccStrPrintDecimalTable[ pos << 1 ];
+    str[-1] = src[0];
+    str[0] = src[1];
+    str -= 2;
+  }
+  while( val64 > 0 )
+  {
+    *str-- = '0' + ( val64 % 10 );
+    val64 /= 10;
+  }
+
+  return retsize;
+}
+
+
+
+////
+
+#endif
 
 static inline CC_ALWAYSINLINE int ccStrPrintLength32( uint32_t n )
 {
@@ -884,6 +969,20 @@ static inline CC_ALWAYSINLINE int ccStrPrintLength32( uint32_t n )
   }
   return size;
 }
+
+static const char ccStrPrintDecimalTable[201] =
+{
+  "00010203040506070809"
+  "10111213141516171819"
+  "20212223242526272829"
+  "30313233343536373839"
+  "40414243444546474849"
+  "50515253545556575859"
+  "60616263646566676869"
+  "70717273747576777879"
+  "80818283848586878889"
+  "90919293949596979899"
+};
 
 static inline CC_ALWAYSINLINE int ccStrPrintLength64( uint64_t n )
 {
@@ -952,10 +1051,10 @@ static inline CC_ALWAYSINLINE int ccStrPrintLength64( uint64_t n )
   return size;
 }
 
-int ccStrPrintInt32( char *str, int32_t n )
+int ccStrPrintUint64( char *str, uint64_t n )
 {
-  int sign, size, retsize, pos;
-  uint32_t val32;
+  int size, retsize, pos;
+  uint64_t val64;
   const char *src;
 
   if( n == 0 )
@@ -965,32 +1064,26 @@ int ccStrPrintInt32( char *str, int32_t n )
     return 1;
   }
 
-  sign = -( n < 0 );
-  val32 = ( n ^ sign ) - sign;
-  size = ccStrPrintLength32( val32 );
+  val64 = n;
+  size = ccStrPrintLength64( val64 );
 
-  if( sign )
-  {
-    size++;
-    str[0] = '-';
-  }
   retsize = size;
   str[size] = 0;
   str += size - 1;
 
-  while( val32 >= 100 )
+  while( val64 >= 100 )
   {
-    pos = val32 % 100;
-    val32 /= 100;
+    pos = val64 % 100;
+    val64 /= 100;
     src = &ccStrPrintDecimalTable[ pos << 1 ];
     str[-1] = src[0];
     str[0] = src[1];
     str -= 2;
   }
-  while( val32 > 0 )
+  while( val64 > 0 )
   {
-    *str-- = '0' + ( val32 % 10 );
-    val32 /= 10;
+    *str-- = '0' + ( val64 % 10 );
+    val64 /= 10;
   }
 
   return retsize;
@@ -1032,92 +1125,6 @@ int ccStrPrintUint32( char *str, uint32_t n )
 
   return retsize;
 }
-
-int ccStrPrintInt64( char *str, int64_t n )
-{
-  int sign, size, retsize, pos;
-  uint64_t val64;
-  const char *src;
-
-  if( n == 0 )
-  {
-    str[0] = '0';
-    str[1] = 0;
-    return 1;
-  }
-
-  sign = -( n < 0 );
-  val64 = ( n ^ sign ) - sign;
-  size = ccStrPrintLength64( val64 );
-
-  if( sign )
-  {
-    size++;
-    str[0] = '-';
-  }
-  retsize = size;
-  str[size] = 0;
-  str += size - 1;
-
-  while( val64 >= 100 )
-  {
-    pos = val64 % 100;
-    val64 /= 100;
-    src = &ccStrPrintDecimalTable[ pos << 1 ];
-    str[-1] = src[0];
-    str[0] = src[1];
-    str -= 2;
-  }
-  while( val64 > 0 )
-  {
-    *str-- = '0' + ( val64 % 10 );
-    val64 /= 10;
-  }
-
-  return retsize;
-}
-
-int ccStrPrintUint64( char *str, uint64_t n )
-{
-  int size, retsize, pos;
-  uint64_t val64;
-  const char *src;
-
-  if( n == 0 )
-  {
-    str[0] = '0';
-    str[1] = 0;
-    return 1;
-  }
-
-  val64 = n;
-  size = ccStrPrintLength64( val64 );
-
-  retsize = size;
-  str[size] = 0;
-  str += size - 1;
-
-  while( val64 >= 100 )
-  {
-    pos = val64 % 100;
-    val64 /= 100;
-    src = &ccStrPrintDecimalTable[ pos << 1 ];
-    str[-1] = src[0];
-    str[0] = src[1];
-    str -= 2;
-  }
-  while( val64 > 0 )
-  {
-    *str-- = '0' + ( val64 % 10 );
-    val64 /= 10;
-  }
-
-  return retsize;
-}
-
-
-////
-
 
 #define CC_STR_PRINT_DOUBLE_MAX_DECIMAL (17)
 
@@ -1216,6 +1223,7 @@ int ccStrPrintDouble( char *str, int bufsize, int decimals, double value )
 
 ////
 
+#if 0
 
 int ccStrParseInt32( char *str, int32_t *retint )
 {
@@ -1464,3 +1472,4 @@ int ccStrParseHex( char *str, int hexchars )
 
 ////
 
+#endif

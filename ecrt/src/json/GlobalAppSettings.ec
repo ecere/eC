@@ -10,8 +10,9 @@ namespace json;
 #undef strlen
 #endif
 
-import "System"
+import "instance"
 import "Container"
+import "File"
 
 public enum GlobalSettingType
 {

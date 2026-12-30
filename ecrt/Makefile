@@ -761,6 +761,7 @@ endif
 endif
 endif
 	$(_MAKE) -f Makefile.static cleantarget
+	$(_MAKE) -f Makefile.slim cleantarget
 
 clean: cleantarget
 	$(call rm,$(_OBJECTS))
@@ -780,10 +781,12 @@ clean: cleantarget
 	$(call rm,$(SYMBOLS2))
 	$(call rm,$(SYMBOLS3))
 	$(_MAKE) -f Makefile.static clean
+	$(_MAKE) -f Makefile.slim clean
 
 realclean: cleantarget
 	$(call rmr,$(OBJ))
 	$(_MAKE) -f Makefile.static realclean
+	$(_MAKE) -f Makefile.slim realclean
 
 wipeclean:
 	$(call rmr,obj/)

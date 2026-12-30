@@ -2,7 +2,8 @@
 
 namespace files;
 
-import "System"
+import "instance"
+import "File"
 
 default:
 

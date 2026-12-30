@@ -1,7 +1,7 @@
 namespace time;
 
+import "instance"
 import "i18n"
-import "System"
 import "BuiltInContainer"
 // import "CalendarControl"
 

@@ -2876,7 +2876,7 @@ void MM_FUNC(VolumeFree)( mmVolumeHead *head, void *v MM_PARAMS )
  */
 void MM_FUNC(VolumeShrink)( mmVolumeHead *head, void *v, size_t bytes MM_PARAMS )
 {
-  int32_t nextoffset, newoffset, chunkflags, nextflags, next2offset;
+  int32_t nextoffset, newoffset, chunkflags, nextflags = 0, next2offset = 0;
   ssize_t freesize;
   mmVolumeChunk *chunk, *next, *next2, *newchunk;
 
